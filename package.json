@@ -1,0 +1,84 @@
+{
+  "name": "intellimove",
+  "displayName": "Intellimove",
+  "description": "Redirects IntelliSense hover content to a dedicated sidebar panel so hover info never overlaps your code.",
+  "version": "0.0.1",
+  "publisher": "your-publisher",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Intellimove",
+      "properties": {
+        "intellimove.displayMode": {
+          "type": "string",
+          "default": "condensed",
+          "enum": [
+            "condensed",
+            "full"
+          ],
+          "description": "How hover content is shown in the sidebar."
+        },
+        "intellimove.suppressNativeHover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suppress the native editor hover when redirecting to the sidebar."
+        },
+        "intellimove.sidebarPosition": {
+          "type": "string",
+          "default": "right",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Position of the Intellimove sidebar panel."
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "intellimove.hover",
+          "name": "Intellimove Hover"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "intellimove.toggleMode",
+        "title": "Intellimove: Toggle Sidebar/Native Hover Mode"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "intellimove.toggleMode",
+        "key": "ctrl+shift+h",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "intellimove.toggleMode",
+        "key": "cmd+shift+h",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -p ./ -w"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "marked": "^15.0.0",
+    "typescript": "^5.0.0"
+  }
+}
